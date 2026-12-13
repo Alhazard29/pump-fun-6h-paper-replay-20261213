@@ -54,6 +54,8 @@ FILLER_MIN_RISE = 1.03
 FILLER_MAX_RISE = 1.35
 
 MIN_STAKE_LAMPORTS = SOL // 100  # 0.01 SOL guardrail round-trip floor
+CAP_HEADROOM_NUM = 95  # stake at most 95% of the harness size cap
+CAP_HEADROOM_DEN = 100
 BUY_SLIPPAGE_BPS = 1500
 SELL_SLIPPAGE_BPS = 2500
 
@@ -230,7 +232,7 @@ def on_batch(state, batch):
 
         if kind is None:
             continue
-        stake = min(stake_target, cap * 95 // 100)
+        stake = min(stake_target, cap * CAP_HEADROOM_NUM // CAP_HEADROOM_DEN)
         if stake < MIN_STAKE_LAMPORTS or free < stake + tx_fee:
             continue
         orders.append({
